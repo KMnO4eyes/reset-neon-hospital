@@ -1,0 +1,18 @@
+﻿RESET ·《再见之前》
+
+试玩
+1. 先完整解压 ZIP。
+2. 用浏览器打开 v2/dist/index.html。v2/dist/video 是配套视频，请与网页一起保留。
+3. 离线可以进入游戏，也可以用本地规则问询。想开启 AI 时，在游戏设置中填写自己的服务地址、模型名和 API Key。
+
+二次开发
+安装 Node.js 22 或更高版本。在解压后的 v2 目录打开终端：
+  npm ci
+  npm run dev
+打开终端显示的本地地址。修改后执行 npm run build，成品生成在 v2/dist。
+
+项目目录
+v2/src 是游戏源码与运行素材。
+v2/public/video 是视频源文件，构建时复制到 v2/dist/video。
+v2/art_src 和 角色立绘 保存分层美术源文件与角色原图。
+design 和 prompt 保存剧情策划、问询规则和验收用例，内含剧透。

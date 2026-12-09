@@ -1,0 +1,9 @@
+.dma-root.dma-exit-dialog{width:min(560px,calc(100vw - 64px));max-height:calc(100dvh - 64px);margin:auto;padding:42px 48px 38px;border:1px solid var(--dma-edge);border-radius:3px 26px 3px 3px;overflow:auto;color:var(--dma-ink);background:linear-gradient(125deg,#8e9bc4e8,#404b70f5 55%,#868fbae8);box-shadow:0 0 28px #b5baff55,inset 0 0 24px #d4ddff18;}
+.dma-root.dma-exit-dialog::backdrop{background:rgba(4,7,16,.22)}
+.dma-root.dma-exit-dialog .dma-title{font:italic 34px 'Songti SC',SimSun,serif;letter-spacing:2px;text-align:center;padding-bottom:20px;border-bottom:1px solid #c2c8ff66}
+.dma-root.dma-exit-dialog .dma-title small{margin-top:8px;font-style:normal;font-size:10px;letter-spacing:2px}
+.dma-root.dma-exit-dialog .dma-exit-question{margin:32px 0 38px;text-align:center;font-size:22px;letter-spacing:2px;line-height:1.6;overflow-wrap:anywhere}
+.dma-root.dma-exit-dialog .dma-exit-actions{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:0 8px}
+.dma-root.dma-exit-dialog .dma-button{width:100%;text-align:center;min-height:52px}
+.dma-root.dma-exit-dialog .dma-button>span{justify-content:center}
+@media(max-width:600px){.dma-root.dma-exit-dialog{padding:28px 24px}.dma-root.dma-exit-dialog .dma-exit-question{font-size:19px}.dma-root.dma-exit-dialog .dma-title{font-size:28px}}

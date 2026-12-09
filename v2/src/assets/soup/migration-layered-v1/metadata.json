@@ -1,0 +1,441 @@
+{
+  "version": "migration-layered-v1",
+  "canvas": {
+    "width": 1460,
+    "height": 1077
+  },
+  "layers": [
+    {
+      "id": "rear-wall",
+      "file": "rear-wall.webp",
+      "rect": {
+        "x": 62,
+        "y": 16,
+        "w": 716,
+        "h": 691
+      },
+      "footAnchor": {
+        "x": 62,
+        "y": -1
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "right-wall",
+      "file": "right-wall.webp",
+      "rect": {
+        "x": 775,
+        "y": 24,
+        "w": 554,
+        "h": 551
+      },
+      "footAnchor": {
+        "x": 775,
+        "y": -1
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "cooling-unit",
+      "file": "cooling-unit.webp",
+      "rect": {
+        "x": 246,
+        "y": 434,
+        "w": 107,
+        "h": 191
+      },
+      "footAnchor": {
+        "x": 303,
+        "y": 622
+      },
+      "collisionPolygon": [
+        {
+          "x": 248,
+          "y": 588
+        },
+        {
+          "x": 301,
+          "y": 550
+        },
+        {
+          "x": 353,
+          "y": 584
+        },
+        {
+          "x": 303,
+          "y": 622
+        }
+      ]
+    },
+    {
+      "id": "server-bank",
+      "file": "server-bank.webp",
+      "rect": {
+        "x": 312,
+        "y": 326,
+        "w": 187,
+        "h": 254
+      },
+      "footAnchor": {
+        "x": 365,
+        "y": 572
+      },
+      "sortLine": [
+        {
+          "x": 318,
+          "y": 555
+        },
+        {
+          "x": 365,
+          "y": 572
+        },
+        {
+          "x": 497,
+          "y": 489
+        }
+      ],
+      "collisionPolygon": [
+        {
+          "x": 314,
+          "y": 537
+        },
+        {
+          "x": 448,
+          "y": 445
+        },
+        {
+          "x": 496,
+          "y": 485
+        },
+        {
+          "x": 362,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "workstations",
+      "file": "workstations.webp",
+      "rect": {
+        "x": 488,
+        "y": 193,
+        "w": 310,
+        "h": 283
+      },
+      "footAnchor": {
+        "x": 605,
+        "y": 421
+      },
+      "sortLine": [
+        {
+          "x": 489,
+          "y": 450
+        },
+        {
+          "x": 605,
+          "y": 421
+        },
+        {
+          "x": 797,
+          "y": 304
+        }
+      ],
+      "collisionPolygon": [
+        {
+          "x": 490,
+          "y": 447
+        },
+        {
+          "x": 747,
+          "y": 273
+        },
+        {
+          "x": 797,
+          "y": 303
+        },
+        {
+          "x": 520,
+          "y": 474
+        }
+      ]
+    },
+    {
+      "id": "sealed-rack-left",
+      "file": "sealed-rack-left.webp",
+      "rect": {
+        "x": 806,
+        "y": 131,
+        "w": 95,
+        "h": 207
+      },
+      "footAnchor": {
+        "x": 856,
+        "y": 338
+      },
+      "collisionPolygon": [
+        {
+          "x": 807,
+          "y": 312
+        },
+        {
+          "x": 850,
+          "y": 278
+        },
+        {
+          "x": 897,
+          "y": 305
+        },
+        {
+          "x": 856,
+          "y": 337
+        }
+      ]
+    },
+    {
+      "id": "sealed-rack-right",
+      "file": "sealed-rack-right.webp",
+      "rect": {
+        "x": 875,
+        "y": 177,
+        "w": 99,
+        "h": 207
+      },
+      "footAnchor": {
+        "x": 932,
+        "y": 382
+      },
+      "collisionPolygon": [
+        {
+          "x": 876,
+          "y": 346
+        },
+        {
+          "x": 925,
+          "y": 315
+        },
+        {
+          "x": 973,
+          "y": 348
+        },
+        {
+          "x": 933,
+          "y": 383
+        }
+      ]
+    },
+    {
+      "id": "migration-apparatus",
+      "file": "migration-apparatus.webp",
+      "rect": {
+        "x": 474,
+        "y": 366,
+        "w": 437,
+        "h": 422
+      },
+      "footAnchor": {
+        "x": 710,
+        "y": 783
+      },
+      "sortLine": [
+        {
+          "x": 475,
+          "y": 647
+        },
+        {
+          "x": 710,
+          "y": 783
+        },
+        {
+          "x": 907,
+          "y": 652
+        }
+      ],
+      "collisionPolygon": [
+        {
+          "x": 483,
+          "y": 647
+        },
+        {
+          "x": 678,
+          "y": 512
+        },
+        {
+          "x": 904,
+          "y": 649
+        },
+        {
+          "x": 706,
+          "y": 779
+        }
+      ]
+    },
+    {
+      "id": "covered-lab-cart",
+      "file": "covered-lab-cart.webp",
+      "rect": {
+        "x": 242,
+        "y": 621,
+        "w": 187,
+        "h": 207
+      },
+      "footAnchor": {
+        "x": 360,
+        "y": 823
+      },
+      "sortLine": [
+        {
+          "x": 242,
+          "y": 745
+        },
+        {
+          "x": 360,
+          "y": 823
+        },
+        {
+          "x": 429,
+          "y": 779
+        }
+      ],
+      "collisionPolygon": [
+        {
+          "x": 246,
+          "y": 744
+        },
+        {
+          "x": 320,
+          "y": 692
+        },
+        {
+          "x": 427,
+          "y": 756
+        },
+        {
+          "x": 364,
+          "y": 817
+        }
+      ]
+    },
+    {
+      "id": "storage-case",
+      "file": "storage-case.webp",
+      "rect": {
+        "x": 582,
+        "y": 769,
+        "w": 110,
+        "h": 116
+      },
+      "footAnchor": {
+        "x": 642,
+        "y": 882
+      },
+      "collisionPolygon": [
+        {
+          "x": 585,
+          "y": 850
+        },
+        {
+          "x": 636,
+          "y": 822
+        },
+        {
+          "x": 691,
+          "y": 853
+        },
+        {
+          "x": 642,
+          "y": 883
+        }
+      ]
+    },
+    {
+      "id": "terminal-platform",
+      "file": "terminal-platform.webp",
+      "rect": {
+        "x": 915,
+        "y": 393,
+        "w": 350,
+        "h": 254
+      },
+      "footAnchor": {
+        "x": 1091,
+        "y": -1
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "ai-terminal",
+      "file": "ai-terminal.webp",
+      "rect": {
+        "x": 1066,
+        "y": 349,
+        "w": 134,
+        "h": 174
+      },
+      "footAnchor": {
+        "x": 1147,
+        "y": 540
+      },
+      "sortLine": [
+        {
+          "x": 1067,
+          "y": 493
+        },
+        {
+          "x": 1147,
+          "y": 540
+        },
+        {
+          "x": 1200,
+          "y": 512
+        }
+      ],
+      "collisionPolygon": [
+        {
+          "x": 1068,
+          "y": 483
+        },
+        {
+          "x": 1112,
+          "y": 456
+        },
+        {
+          "x": 1201,
+          "y": 508
+        },
+        {
+          "x": 1149,
+          "y": 539
+        }
+      ]
+    },
+    {
+      "id": "entry-portal",
+      "file": "entry-portal.webp",
+      "rect": {
+        "x": 624,
+        "y": 791,
+        "w": 198,
+        "h": 234
+      },
+      "footAnchor": {
+        "x": 705,
+        "y": 1003
+      },
+      "sortLine": [
+        {
+          "x": 625,
+          "y": 1010
+        },
+        {
+          "x": 705,
+          "y": 1003
+        },
+        {
+          "x": 794,
+          "y": 952
+        }
+      ],
+      "collisionPolygon": []
+    }
+  ]
+}

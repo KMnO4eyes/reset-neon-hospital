@@ -1,0 +1,424 @@
+{
+  "version": "ward-layered-v1",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "coordinateSpace": "source-image-screen-pixels",
+  "source": "source.png",
+  "baseSource": "base-generated.png",
+  "base": {
+    "file": "base.webp",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941
+    }
+  },
+  "layers": [
+    {
+      "id": "window-curtain",
+      "file": "window-curtain.webp",
+      "rect": {
+        "x": 457,
+        "y": 76,
+        "w": 95,
+        "h": 241
+      },
+      "footAnchor": {
+        "x": 510,
+        "y": 326
+      },
+      "localFootAnchor": {
+        "x": 53,
+        "y": 250
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "bedside-cabinet",
+      "file": "bedside-cabinet.webp",
+      "rect": {
+        "x": 555,
+        "y": 260,
+        "w": 102,
+        "h": 129
+      },
+      "footAnchor": {
+        "x": 594,
+        "y": 390
+      },
+      "localFootAnchor": {
+        "x": 39,
+        "y": 130
+      },
+      "collisionPolygon": [
+        {
+          "x": 558,
+          "y": 360
+        },
+        {
+          "x": 593,
+          "y": 385
+        },
+        {
+          "x": 648,
+          "y": 355
+        },
+        {
+          "x": 622,
+          "y": 335
+        }
+      ]
+    },
+    {
+      "id": "ecg",
+      "file": "ecg.webp",
+      "rect": {
+        "x": 577,
+        "y": 227,
+        "w": 63,
+        "h": 71
+      },
+      "footAnchor": {
+        "x": 594,
+        "y": 390
+      },
+      "localFootAnchor": {
+        "x": 17,
+        "y": 163
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "side-cabinet",
+      "file": "side-cabinet.webp",
+      "rect": {
+        "x": 826,
+        "y": 331,
+        "w": 39,
+        "h": 110
+      },
+      "footAnchor": {
+        "x": 841,
+        "y": 445
+      },
+      "localFootAnchor": {
+        "x": 15,
+        "y": 114
+      },
+      "collisionPolygon": [
+        {
+          "x": 827,
+          "y": 409
+        },
+        {
+          "x": 852,
+          "y": 424
+        },
+        {
+          "x": 850,
+          "y": 440
+        },
+        {
+          "x": 831,
+          "y": 439
+        }
+      ]
+    },
+    {
+      "id": "privacy-curtain",
+      "file": "privacy-curtain.webp",
+      "rect": {
+        "x": 858,
+        "y": 139,
+        "w": 71,
+        "h": 332
+      },
+      "footAnchor": {
+        "x": 884,
+        "y": 469
+      },
+      "localFootAnchor": {
+        "x": 26,
+        "y": 330
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "supply-cabinet",
+      "file": "supply-cabinet.webp",
+      "rect": {
+        "x": 936,
+        "y": 209,
+        "w": 157,
+        "h": 303
+      },
+      "footAnchor": {
+        "x": 1059,
+        "y": 511
+      },
+      "localFootAnchor": {
+        "x": 123,
+        "y": 302
+      },
+      "collisionPolygon": [
+        {
+          "x": 936,
+          "y": 467
+        },
+        {
+          "x": 1057,
+          "y": 509
+        },
+        {
+          "x": 1090,
+          "y": 485
+        },
+        {
+          "x": 976,
+          "y": 446
+        }
+      ]
+    },
+    {
+      "id": "bed",
+      "file": "bed.webp",
+      "rect": {
+        "x": 513,
+        "y": 268,
+        "w": 304,
+        "h": 287
+      },
+      "footAnchor": {
+        "x": 655,
+        "y": 550
+      },
+      "localFootAnchor": {
+        "x": 142,
+        "y": 282
+      },
+      "collisionPolygon": [
+        {
+          "x": 515,
+          "y": 480
+        },
+        {
+          "x": 649,
+          "y": 547
+        },
+        {
+          "x": 812,
+          "y": 433
+        },
+        {
+          "x": 691,
+          "y": 372
+        }
+      ]
+    },
+    {
+      "id": "tray-table",
+      "file": "tray-table.webp",
+      "rect": {
+        "x": 394,
+        "y": 380,
+        "w": 136,
+        "h": 171
+      },
+      "footAnchor": {
+        "x": 472,
+        "y": 550
+      },
+      "localFootAnchor": {
+        "x": 78,
+        "y": 170
+      },
+      "collisionPolygon": [
+        {
+          "x": 407,
+          "y": 514
+        },
+        {
+          "x": 425,
+          "y": 536
+        },
+        {
+          "x": 475,
+          "y": 546
+        },
+        {
+          "x": 478,
+          "y": 533
+        },
+        {
+          "x": 434,
+          "y": 515
+        }
+      ]
+    },
+    {
+      "id": "death-report",
+      "file": "death-report.webp",
+      "rect": {
+        "x": 430,
+        "y": 396,
+        "w": 72,
+        "h": 40
+      },
+      "footAnchor": {
+        "x": 472,
+        "y": 550
+      },
+      "localFootAnchor": {
+        "x": 42,
+        "y": 154
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "entry-console",
+      "file": "entry-console.webp",
+      "rect": {
+        "x": 1073,
+        "y": 421,
+        "w": 204,
+        "h": 164
+      },
+      "footAnchor": {
+        "x": 1238,
+        "y": 584
+      },
+      "localFootAnchor": {
+        "x": 165,
+        "y": 163
+      },
+      "collisionPolygon": [
+        {
+          "x": 1076,
+          "y": 531
+        },
+        {
+          "x": 1239,
+          "y": 581
+        },
+        {
+          "x": 1274,
+          "y": 558
+        },
+        {
+          "x": 1107,
+          "y": 507
+        }
+      ]
+    },
+    {
+      "id": "visitor-log",
+      "file": "visitor-log.webp",
+      "rect": {
+        "x": 1127,
+        "y": 436,
+        "w": 102,
+        "h": 58
+      },
+      "footAnchor": {
+        "x": 1238,
+        "y": 584
+      },
+      "localFootAnchor": {
+        "x": 111,
+        "y": 148
+      },
+      "collisionPolygon": []
+    },
+    {
+      "id": "plant",
+      "file": "plant.webp",
+      "rect": {
+        "x": 213,
+        "y": 342,
+        "w": 99,
+        "h": 267
+      },
+      "footAnchor": {
+        "x": 252,
+        "y": 606
+      },
+      "localFootAnchor": {
+        "x": 39,
+        "y": 264
+      },
+      "collisionPolygon": [
+        {
+          "x": 220,
+          "y": 558
+        },
+        {
+          "x": 247,
+          "y": 544
+        },
+        {
+          "x": 283,
+          "y": 552
+        },
+        {
+          "x": 287,
+          "y": 581
+        },
+        {
+          "x": 261,
+          "y": 606
+        },
+        {
+          "x": 234,
+          "y": 598
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "file": "chair.webp",
+      "rect": {
+        "x": 279,
+        "y": 454,
+        "w": 129,
+        "h": 191
+      },
+      "footAnchor": {
+        "x": 344,
+        "y": 645
+      },
+      "localFootAnchor": {
+        "x": 65,
+        "y": 191
+      },
+      "collisionPolygon": [
+        {
+          "x": 293,
+          "y": 575
+        },
+        {
+          "x": 330,
+          "y": 543
+        },
+        {
+          "x": 400,
+          "y": 558
+        },
+        {
+          "x": 406,
+          "y": 607
+        },
+        {
+          "x": 346,
+          "y": 642
+        },
+        {
+          "x": 306,
+          "y": 610
+        }
+      ]
+    }
+  ]
+}

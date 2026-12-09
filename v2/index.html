@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060b12" />
+    <meta name="description" content="副本管理员的日常（RESET · 重启档案）：人类与 AI 共治的赛博都市，人类存续局调查员被卷入无限流副本的文字冒险 RPG。" />
+    <title>副本管理员的日常 · RESET</title>
+    <!-- mobile-orientation:styles -->
+    <style>
+      #orientation-gate { display: none; }
+
+      @media (pointer: coarse) and (orientation: portrait) {
+        body > :not(#orientation-gate) { visibility: hidden; }
+
+        #orientation-gate {
+          position: fixed;
+          z-index: 1000;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          box-sizing: border-box;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          max-height: none;
+          margin: 0;
+          padding: 24px;
+          border: 0;
+          background: radial-gradient(ellipse at 50% 35%, #34252b, #171319 70%);
+          color: #fff0df;
+          text-align: center;
+        }
+
+        #orientation-gate h1 {
+          margin: 1.3rem 0 0.35rem;
+          font-size: clamp(1.6rem, 6vw, 2.1rem);
+          line-height: 1.3;
+        }
+
+        #orientation-gate p { margin: 0; color: #d5c0b2; }
+
+        .orientation-phone {
+          display: grid;
+          place-items: center;
+          width: 4.5rem;
+          height: 2.65rem;
+          margin: 0 auto;
+          border: 2px solid #ffc478;
+          border-radius: 0.65rem;
+          color: #ffc478;
+          font-size: 1.6rem;
+          line-height: 1;
+        }
+      }
+    </style>
+    <!-- /mobile-orientation:styles -->
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- mobile-orientation:screen -->
+    <dialog id="orientation-gate" aria-labelledby="orientation-title" aria-describedby="orientation-instructions">
+      <div>
+        <span class="orientation-phone" aria-hidden="true">↻</span>
+        <h1 id="orientation-title">请横屏游玩</h1>
+        <p id="orientation-instructions">将手机横放即可继续。如无法旋转，请关闭竖屏锁定。</p>
+      </div>
+    </dialog>
+    <script>
+      (() => {
+        const portrait = window.matchMedia('(pointer: coarse) and (orientation: portrait)');
+        const dialog = document.getElementById('orientation-gate');
+        const update = () => {
+          if (portrait.matches === dialog.open) return;
+          if (portrait.matches) dialog.showModal();
+          else dialog.close();
+        };
+        dialog.addEventListener('cancel', (event) => event.preventDefault());
+        window.addEventListener('keydown', (event) => {
+          if (dialog.open) event.stopImmediatePropagation();
+        }, true);
+        portrait.addEventListener('change', update);
+        update();
+      })();
+    </script>
+    <!-- /mobile-orientation:screen -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

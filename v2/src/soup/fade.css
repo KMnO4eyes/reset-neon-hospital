@@ -1,0 +1,14 @@
+/* 场景切换黑屏过渡 */
+.screen-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+.screen-fade.is-on {
+  opacity: 1;
+}

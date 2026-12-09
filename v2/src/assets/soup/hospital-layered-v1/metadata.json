@@ -1,0 +1,448 @@
+{
+  "version": "hospital-layered-v1",
+  "canvas": {
+    "width": 1792,
+    "height": 1024
+  },
+  "coordinateSpace": "source-image-screen-pixels",
+  "source": "source.png",
+  "baseSource": "base-generated.png",
+  "base": {
+    "file": "base.webp",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1792,
+      "h": 1024
+    },
+    "footAnchor": null,
+    "collisionPolygon": []
+  },
+  "notes": [
+    "Source-canvas metadata for hospital-art.ts and hospital.ts.",
+    "All rects and collision polygons use the unchanged 1792x1024 source canvas; sprite-local anchor equals footAnchor minus rect origin.",
+    "Original source perimeter, highest cropped wall corner, doors and displays are retained at original coordinates; only cleanup patches are synthesized.",
+    "Entrance threshold stays in base. Entrance sprite contains steel framing only; glass and the central opening are transparent.",
+    "Use entrance collisionParts for posts only, never collide the entire doorway rect.",
+    "Supplemental props have no baked floor shadows. Project these footprints separately from visual masks.",
+    "The wall displays remain visible in the base; lock covers may be drawn separately without generating puzzle text."
+  ],
+  "layers": [
+    {
+      "id": "reception",
+      "file": "reception.webp",
+      "rect": {
+        "x": 655,
+        "y": 199,
+        "w": 415,
+        "h": 274
+      },
+      "footAnchor": {
+        "x": 1000,
+        "y": 472
+      },
+      "localFootAnchor": {
+        "x": 345,
+        "y": 273
+      },
+      "collisionPolygon": [
+        {
+          "x": 660,
+          "y": 325
+        },
+        {
+          "x": 1000,
+          "y": 458
+        },
+        {
+          "x": 1065,
+          "y": 408
+        },
+        {
+          "x": 728,
+          "y": 277
+        }
+      ],
+      "source": "source.png",
+      "mask": "reception-mask.svg",
+      "recommended": false
+    },
+    {
+      "id": "waiting-seats",
+      "file": "waiting-seats.webp",
+      "rect": {
+        "x": 254,
+        "y": 389,
+        "w": 231,
+        "h": 220
+      },
+      "footAnchor": {
+        "x": 300,
+        "y": 608
+      },
+      "localFootAnchor": {
+        "x": 46,
+        "y": 219
+      },
+      "collisionPolygon": [
+        {
+          "x": 258,
+          "y": 563
+        },
+        {
+          "x": 298,
+          "y": 603
+        },
+        {
+          "x": 483,
+          "y": 478
+        },
+        {
+          "x": 446,
+          "y": 451
+        }
+      ],
+      "source": "source.png",
+      "mask": "waiting-seats-mask.svg",
+      "recommended": false
+    },
+    {
+      "id": "plant-left",
+      "file": "plant-left.webp",
+      "rect": {
+        "x": 165,
+        "y": 379,
+        "w": 114,
+        "h": 253
+      },
+      "footAnchor": {
+        "x": 232,
+        "y": 632
+      },
+      "localFootAnchor": {
+        "x": 67,
+        "y": 253
+      },
+      "collisionPolygon": [
+        {
+          "x": 202,
+          "y": 588
+        },
+        {
+          "x": 217,
+          "y": 577
+        },
+        {
+          "x": 251,
+          "y": 587
+        },
+        {
+          "x": 259,
+          "y": 609
+        },
+        {
+          "x": 239,
+          "y": 631
+        },
+        {
+          "x": 211,
+          "y": 624
+        }
+      ],
+      "source": "source.png",
+      "mask": "plant-left-mask.svg",
+      "recommended": false
+    },
+    {
+      "id": "vending-right",
+      "file": "vending-right.webp",
+      "rect": {
+        "x": 1504,
+        "y": 404,
+        "w": 115,
+        "h": 242
+      },
+      "footAnchor": {
+        "x": 1577,
+        "y": 645
+      },
+      "localFootAnchor": {
+        "x": 73,
+        "y": 241
+      },
+      "collisionPolygon": [
+        {
+          "x": 1506,
+          "y": 606
+        },
+        {
+          "x": 1576,
+          "y": 643
+        },
+        {
+          "x": 1611,
+          "y": 619
+        },
+        {
+          "x": 1545,
+          "y": 587
+        }
+      ],
+      "source": "source.png",
+      "mask": "vending-right-mask.svg",
+      "recommended": false
+    },
+    {
+      "id": "terminal",
+      "file": "terminal.webp",
+      "rect": {
+        "x": 1439,
+        "y": 454,
+        "w": 62,
+        "h": 121
+      },
+      "footAnchor": {
+        "x": 1474,
+        "y": 575
+      },
+      "localFootAnchor": {
+        "x": 35,
+        "y": 121
+      },
+      "collisionPolygon": [
+        {
+          "x": 1439,
+          "y": 559
+        },
+        {
+          "x": 1474,
+          "y": 574
+        },
+        {
+          "x": 1496,
+          "y": 552
+        },
+        {
+          "x": 1465,
+          "y": 539
+        }
+      ],
+      "source": "source.png",
+      "mask": "terminal-mask.svg",
+      "recommended": false
+    },
+    {
+      "id": "entrance-door",
+      "file": "entrance-door.webp",
+      "rect": {
+        "x": 374,
+        "y": 575,
+        "w": 204,
+        "h": 322
+      },
+      "footAnchor": {
+        "x": 568,
+        "y": 891
+      },
+      "localFootAnchor": {
+        "x": 194,
+        "y": 316
+      },
+      "collisionPolygon": [],
+      "source": "source.png",
+      "mask": "entrance-door-mask.svg",
+      "recommended": false,
+      "collisionParts": [
+        [
+          {
+            "x": 374,
+            "y": 771
+          },
+          {
+            "x": 390,
+            "y": 767
+          },
+          {
+            "x": 400,
+            "y": 782
+          },
+          {
+            "x": 383,
+            "y": 787
+          }
+        ],
+        [
+          {
+            "x": 550,
+            "y": 875
+          },
+          {
+            "x": 570,
+            "y": 870
+          },
+          {
+            "x": 578,
+            "y": 889
+          },
+          {
+            "x": 560,
+            "y": 896
+          }
+        ]
+      ]
+    },
+    {
+      "id": "extra-vending",
+      "file": "extra-vending.webp",
+      "rect": {
+        "x": 1340,
+        "y": 376,
+        "w": 92,
+        "h": 186
+      },
+      "footAnchor": {
+        "x": 1385,
+        "y": 562
+      },
+      "localFootAnchor": {
+        "x": 45,
+        "y": 186
+      },
+      "collisionPolygon": [
+        {
+          "x": 1344,
+          "y": 530
+        },
+        {
+          "x": 1383,
+          "y": 560
+        },
+        {
+          "x": 1425,
+          "y": 532
+        },
+        {
+          "x": 1384,
+          "y": 512
+        }
+      ],
+      "source": "props-generated.png",
+      "mask": "extra-vending-sheet-mask.svg",
+      "recommended": true,
+      "sourceSheetCrop": {
+        "left": 192,
+        "top": 229,
+        "width": 249,
+        "height": 485
+      },
+      "collectible": false
+    },
+    {
+      "id": "table",
+      "file": "table.webp",
+      "rect": {
+        "x": 479,
+        "y": 527,
+        "w": 128,
+        "h": 113
+      },
+      "footAnchor": {
+        "x": 561,
+        "y": 640
+      },
+      "localFootAnchor": {
+        "x": 82,
+        "y": 113
+      },
+      "collisionPolygon": [
+        {
+          "x": 483,
+          "y": 598
+        },
+        {
+          "x": 559,
+          "y": 637
+        },
+        {
+          "x": 604,
+          "y": 602
+        },
+        {
+          "x": 531,
+          "y": 563
+        }
+      ],
+      "source": "props-generated.png",
+      "mask": "table-sheet-mask.svg",
+      "recommended": true,
+      "sourceSheetCrop": {
+        "left": 558,
+        "top": 382,
+        "width": 392,
+        "height": 347
+      },
+      "collectible": false
+    },
+    {
+      "id": "record",
+      "file": "record.webp",
+      "rect": {
+        "x": 613,
+        "y": 644,
+        "w": 28,
+        "h": 23
+      },
+      "footAnchor": {
+        "x": 627,
+        "y": 667
+      },
+      "localFootAnchor": {
+        "x": 14,
+        "y": 23
+      },
+      "collisionPolygon": [],
+      "source": "props-generated.png",
+      "mask": "record-sheet-mask.svg",
+      "recommended": true,
+      "sourceSheetCrop": {
+        "left": 1014,
+        "top": 440,
+        "width": 400,
+        "height": 305
+      },
+      "collectible": true
+    }
+  ],
+  "retainedArchitecture": {
+    "rearDisplay": {
+      "rect": {
+        "x": 729,
+        "y": 52,
+        "w": 334,
+        "h": 269
+      }
+    },
+    "brainPanel": {
+      "rect": {
+        "x": 1466,
+        "y": 239,
+        "w": 129,
+        "h": 197
+      }
+    },
+    "entranceThreshold": {
+      "rect": {
+        "x": 303,
+        "y": 774,
+        "w": 333,
+        "h": 165
+      },
+      "inBase": true
+    },
+    "topCorner": {
+      "x": 667,
+      "y": 0,
+      "sourceClippingRetained": true
+    }
+  }
+}

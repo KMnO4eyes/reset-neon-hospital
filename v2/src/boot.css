@@ -1,0 +1,138 @@
+/* 开场画面：视频 → 封面（闪烁提示）→ 任意键进入主界面 */
+
+.boot {
+  position: absolute;
+  inset: 0;
+  background: #05060f;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* ---- 视频 ---- */
+.boot__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  background: #05060f;
+}
+
+.boot__video.is-on {
+  opacity: 1;
+}
+
+/* ---- 封面 ---- */
+.boot__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.boot__cover.is-hidden {
+  display: none;
+}
+
+.boot__cover.is-on {
+  opacity: 1;
+}
+
+.boot__cover.is-leaving {
+  opacity: 0;
+  transition: opacity 520ms ease;
+}
+
+.boot__cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 窄屏/竖屏（扫码手机端）：封面为超宽横图，改用 contain 完整显示，
+   避免 cover 把左右两侧的标题文字裁掉；上下留白由 .boot 底色填充。 */
+@media (max-aspect-ratio: 4/3) {
+  .boot__cover-img {
+    object-fit: contain;
+  }
+}
+
+/* ---- 底部闪烁提示 ---- */
+.boot__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(19px, 2.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  text-shadow:
+    0 0 10px rgba(193, 202, 255, 0.95),
+    0 0 26px rgba(193, 202, 255, 0.7),
+    0 0 48px rgba(223, 157, 206, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.85);
+  animation: boot-hint-blink 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes boot-hint-blink {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 底部渐变遮罩：让提示文字在深色封面底部始终清晰可读 */
+.boot__cover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background: linear-gradient(to top, rgba(5, 6, 15, 0.72), rgba(5, 6, 15, 0));
+  pointer-events: none;
+}
+
+/* ---- 整层淡出遮罩 ---- */
+.boot.is-leaving .boot__fade {
+  opacity: 1;
+}
+
+.boot__fade {
+  position: absolute;
+  inset: 0;
+  background: #05060f;
+  opacity: 0;
+  transition: opacity 520ms ease;
+  pointer-events: none;
+}
+
+/* 减少动态效果：闪烁更快更稳 */
+@media (prefers-reduced-motion: reduce) {
+  .boot__hint {
+    animation: none;
+    opacity: 0.85;
+  }
+  .boot__video,
+  .boot__cover {
+    transition-duration: 200ms;
+  }
+}

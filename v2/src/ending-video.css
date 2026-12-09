@@ -1,0 +1,100 @@
+/* 结局过场：黑屏 → 标题浮现 → 结局动画 → 淡出回主界面 */
+
+.ev {
+  position: absolute;
+  inset: 0;
+  background: #05060f;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* 黑屏底 */
+.ev__black {
+  position: absolute;
+  inset: 0;
+  background: #05060f;
+}
+
+/* 标题浮现 */
+.ev__title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 0;
+  font-size: clamp(26px, 4vw, 52px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+}
+
+.ev__title.is-on {
+  opacity: 1;
+}
+
+.ev__title.is-dim {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.ev__no {
+  color: #c1caff;
+  text-shadow:
+    0 0 16px rgba(193, 202, 255, 0.8),
+    0 0 40px rgba(193, 202, 255, 0.5);
+}
+
+.ev__dot {
+  color: rgba(243, 242, 255, 0.55);
+}
+
+.ev__name {
+  color: #f3f2ff;
+  text-shadow:
+    0 0 14px rgba(243, 242, 255, 0.7),
+    0 0 34px rgba(223, 157, 206, 0.5);
+}
+
+/* 结局视频 */
+.ev__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  background: #05060f;
+}
+
+.ev__video.is-on {
+  opacity: 1;
+}
+
+/* 整层淡出遮罩 */
+.ev__fade {
+  position: absolute;
+  inset: 0;
+  background: #05060f;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  pointer-events: none;
+}
+
+.ev.is-leaving .ev__fade {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev__title {
+    transition-duration: 200ms;
+  }
+  .ev__video {
+    transition-duration: 200ms;
+  }
+}

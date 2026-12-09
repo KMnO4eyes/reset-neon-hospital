@@ -1,0 +1,179 @@
+/**
+ * 副本载入过场样式
+ * 全视口固定层：黑屏 / 终端打字 / 视频铺满 / 整体淡出
+ */
+
+.cs {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #000;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 540ms cubic-bezier(.4, 0, .2, 1);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.cs.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ 视频 */
+.cs__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 380ms linear;
+  background: #000;
+}
+
+.cs__video.is-on {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ 终端 */
+.cs__term {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 86vw;
+  z-index: 2;
+  transition: opacity 320ms ease;
+  font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas,
+    "PingFang SC", "Microsoft YaHei", monospace;
+  font-size: clamp(17px, 2.05vw + 7px, 40px);
+  line-height: 1.9;
+  letter-spacing: .06em;
+  color: #dbe4f2;
+  text-shadow: 0 0 18px rgba(140, 170, 255, .28), 0 0 2px rgba(220, 232, 255, .5);
+}
+
+.cs__term.is-dim {
+  opacity: 0;
+}
+
+.cs__line {
+  margin: 0;
+  white-space: pre;
+  min-height: 1.9em;
+}
+
+.cs__line--2 {
+  color: #8fe3c0;
+  text-shadow: 0 0 20px rgba(110, 230, 190, .34), 0 0 2px rgba(190, 255, 230, .55);
+}
+
+.cs__dots {
+  color: #9aa8c0;
+  letter-spacing: -0.06em;
+  margin-left: -0.02em;
+}
+
+.cs__caret {
+  display: inline-block;
+  width: .48em;
+  height: .92em;
+  margin-left: .16em;
+  vertical-align: -.1em;
+  background: #c8d6ea;
+  box-shadow: 0 0 12px rgba(160, 190, 255, .55);
+  animation: cs-blink 1.06s steps(1, end) infinite;
+}
+
+.cs__caret.is-hidden {
+  display: none;
+}
+
+@keyframes cs-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* -------------------------------------------------------- 声音入口 */
+.cs__sound {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 10px 22px;
+  border: 1px solid rgba(200, 214, 234, .38);
+  border-radius: 999px;
+  background: rgba(6, 6, 10, .58);
+  color: #dbe4f2;
+  font: inherit;
+  font-family: ui-monospace, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+  font-size: clamp(12px, .9vw + 6px, 15px);
+  letter-spacing: .08em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: opacity 240ms ease, border-color 240ms ease, background 240ms ease;
+}
+
+.cs__sound:hover {
+  border-color: rgba(220, 232, 255, .7);
+  background: rgba(12, 14, 24, .72);
+}
+
+.cs__sound.is-hidden,
+.cs__skip.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ 跳过 */
+.cs__skip {
+  position: absolute;
+  right: 34px;
+  bottom: 30px;
+  z-index: 3;
+  margin: 0;
+  font-family: ui-monospace, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+  font-size: clamp(11px, .72vw + 6px, 14px);
+  letter-spacing: .12em;
+  color: rgba(214, 224, 240, .5);
+  transition: opacity 300ms ease;
+  animation: cs-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes cs-breathe {
+  0%, 100% { opacity: .34; }
+  50% { opacity: .66; }
+}
+
+/* ------------------------------------------------------------ 暗角 */
+.cs__vig {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(122% 96% at 50% 50%, transparent 48%, rgba(0, 0, 0, .58) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs,
+  .cs__video,
+  .cs__term,
+  .cs__skip {
+    transition-duration: 1ms !important;
+    animation: none !important;
+  }
+  .cs__caret {
+    animation: none;
+  }
+}
+
+/* 竖屏（手机扫码直开）时视频完整显示，避免把画面裁成中间一条 */
+@media (orientation: portrait) {
+  .cs__video {
+    object-fit: contain;
+  }
+}

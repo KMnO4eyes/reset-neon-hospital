@@ -1,0 +1,171 @@
+.dma-hospital-host,.dma-hospital-host *{box-sizing:border-box}.dma-hospital-host{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#252b49}.dma-hospital{--dma-glass-alpha:.17;--dma-blur:8px;position:absolute;width:1670px;height:941px;overflow:hidden;transform:scale(var(--dma-scene-scale,1));font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#f3f2ff;background:radial-gradient(ellipse at 31% 28%,#5776b07a,transparent 30%),radial-gradient(ellipse at 52% 85%,#535a9b55,transparent 40%),linear-gradient(115deg,#4b508c,#303856 55%,#424574);isolation:isolate}.dma-hospital:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 26%,#15223855 26.5%,transparent 28%,transparent 34%,#101e3355 35%,transparent 38%,transparent 57%,#141d3544 59%,transparent 62%);filter:blur(8px)}
+.dma-hospital-orbit{position:absolute;left:548px;top:137px;width:537px;height:478px;border:1px solid #a5a8ed44;border-radius:50%;z-index:-1}.dma-hospital-header{position:absolute;top:0;left:0;width:485px;height:90px;display:flex;align-items:center;padding:4px 54px;gap:18px;background:linear-gradient(110deg,#6966bb66,#7374c045);border-bottom:2px solid #e5dbff;border-radius:0 0 85px 0;box-shadow:0 4px 12px #bca6ff88}.dma-hospital-header .dma-icon{width:70px;height:65px;filter:drop-shadow(0 0 5px #c9b7ff)}.dma-hospital-header .dma-title{font-size:38px;letter-spacing:3px;white-space:nowrap}.dma-hospital-header .dma-title small{font-size:14px;font-style:normal;letter-spacing:.2px;margin-top:2px;color:#efedff}.dma-hospital .dma-hospital-choices{position:absolute;left:568px;top:275px;width:522px;gap:36px;padding:0}.dma-hospital .dma-hospital-choices .dma-button{height:60px;min-height:60px;padding:0;border:2px solid #e2dcff;border-radius:3px;transform:skewX(-39deg);background:linear-gradient(110deg,#b2a5ee35,#8d82c725);box-shadow:0 0 7px #bbacff,inset 0 0 12px #b4a4ff66}.dma-hospital .dma-hospital-choices .dma-button>span{transform:skewX(39deg)}.dma-hospital-stripes{display:block;width:55px;height:18px;background:repeating-linear-gradient(90deg,#b8a4f0 0 12px,transparent 12px 17px);transform:skewX(-39deg)}.dma-hospital-choices .dma-hospital-stripes{position:absolute;right:17px;bottom:8px;transform:none;opacity:.85}.dma-hospital .dma-hospital-dialogue{position:absolute;left:44px;top:735px;width:1570px;height:155px;padding:0;border:0;background:none;box-shadow:none;clip-path:none;backdrop-filter:none}.dma-hospital .dma-hospital-dialogue:before,.dma-hospital .dma-hospital-dialogue:after{display:none}.dma-hospital-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 4px #ab94ff) drop-shadow(0 0 8px #ab94ff66)}.dma-hospital .dma-hospital-dialogue .dma-badge{position:absolute;left:84px;top:-32px;width:265px;height:49px;transform:skewX(-32deg);border:2px solid #dfd7ff;background:linear-gradient(100deg,#8275c955,#655d9a77);box-shadow:0 0 8px #bca9ff}.dma-hospital-dialogue .dma-badge .dma-hospital-stripes{position:absolute;right:16px;width:44px;transform:none}.dma-hospital-next{position:absolute;right:78px;bottom:30px;width:26px;height:18px;padding:0;border:0;background:#c8b6ff;clip-path:polygon(0 0,100% 0,50% 90%);cursor:pointer;filter:drop-shadow(0 0 5px #bca9ff)}.dma-hospital-next:hover{background:white}.dma-hospital .dma-hospital-hud{position:absolute;bottom:6px;left:620px;border:0;background:none;padding:0;font-size:11px;opacity:0;transition:opacity .2s}.dma-hospital:focus-within .dma-hospital-hud,.dma-hospital:hover .dma-hospital-hud{opacity:.65}.dma-hospital-trim{position:absolute;left:610px;bottom:24px;width:780px;height:18px;border-bottom:1px solid #9b91d18a}.dma-hospital-trim:after{content:"";position:absolute;right:0;top:0;width:476px;border-top:1px solid #a79cde}.dma-hospital-trim .dma-hospital-stripes{position:absolute;left:795px;top:0;width:140px;opacity:.8}
+@media(prefers-reduced-motion:reduce){.dma-hospital-host *{transition:none!important}}
+
+
+
+.dma-hospital .dma-hospital-dialogue .dma-hospital-frame path{fill:rgba(95,98,154,.25)}
+
+/* Independent assets; all existing UI geometry/colors remain above. */
+.dma-dialogue-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-2}
+.dma-dialogue-portrait{position:absolute;top:65px;width:590px;height:876px;object-fit:contain;object-position:center bottom;transform-origin:center bottom;pointer-events:none;mask-image:var(--dma-portrait-mask,linear-gradient(#000 0 73%,transparent 89%));-webkit-mask-image:var(--dma-portrait-mask,linear-gradient(#000 0 73%,transparent 89%))}
+.dma-dialogue-left{left:35px}.dma-dialogue-right{right:15px}
+.dma-hospital-host [hidden]{display:none!important}
+.dma-hospital .dma-hospital-choices{max-height:420px;overflow-y:auto;overflow-x:hidden;padding:0 26px;margin-left:-26px;width:574px;scrollbar-width:thin;scrollbar-color:#a79cde transparent}
+.dma-hospital .dma-hospital-choices .dma-button{flex-shrink:0}
+.dma-hospital-choices .dma-label{display:block;width:100%;max-height:48px;overflow:auto;padding:0 66px 0 25px;font-size:21px;line-height:24px;overflow-wrap:anywhere;white-space:normal;scrollbar-width:thin}
+.dma-hospital-choices .dma-button>span{width:100%}
+.dma-dialogue-name{display:block;max-width:182px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform:skewX(32deg);font-size:21px}
+.dma-hospital .dma-hospital-dialogue .dma-dialogue-text{position:absolute;left:72px;right:126px;top:24px;bottom:24px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:24px;line-height:1.65;scrollbar-width:thin}
+.dma-hospital-header .dma-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dma-hospital-header .dma-title small{overflow:hidden;text-overflow:ellipsis}
+
+.dma-hospital-host--scene {
+  overflow: visible;
+  background: transparent;
+}
+
+.dma-hospital.dma-hospital--scene {
+  inset: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  transform: none;
+  background: transparent;
+}
+
+.dma-hospital--scene::before,
+.dma-hospital--scene .dma-hospital-header,
+.dma-hospital--scene .dma-hospital-orbit,
+.dma-hospital--scene .dma-hospital-hud,
+.dma-hospital--scene .dma-hospital-trim {
+  display: none;
+}
+
+.dma-hospital--scene .dma-dialogue-portrait {
+  top: auto;
+  bottom: calc(var(--dlg-panel-height) * .35);
+  width: 49%;
+  height: min(700px, 84dvh);
+  mask-image: linear-gradient(#000 0 78%, transparent);
+  filter: drop-shadow(0 4px 14px #070b16a0);
+}
+
+.dma-hospital--scene .dma-dialogue-left { left: -10%; }
+.dma-hospital--scene .dma-dialogue-right { right: -10%; }
+.dma-hospital--scene[data-speaker='left'] .dma-dialogue-right,
+.dma-hospital--scene[data-speaker='right'] .dma-dialogue-left {
+  filter: brightness(.8) drop-shadow(0 4px 14px #070b16a0);
+}
+
+.dma-hospital.dma-hospital--scene .dma-hospital-choices {
+  inset: auto auto calc(var(--dlg-panel-height) + var(--dlg-question-gap)) 30%;
+  width: 40%;
+  max-height: 46dvh;
+  margin: 0;
+  padding: 3px 14px;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.dma-hospital--scene .dma-hospital-choices:empty { display: none; }
+.dma-hospital.dma-hospital--scene .dma-hospital-choices .dma-button {
+  height: auto;
+  min-height: 39px;
+  transform: skewX(-18deg);
+  background: linear-gradient(110deg, #41466aee, #282e4deb);
+  border-width: 1px;
+}
+
+.dma-hospital.dma-hospital--scene .dma-hospital-choices .dma-button > span {
+  transform: skewX(18deg);
+}
+
+.dma-hospital--scene .dma-hospital-choices .dma-label {
+  max-height: none;
+  padding: 5px 34px 5px 12px;
+  font-size: clamp(13px, 1.3vw, 16px);
+  line-height: 1.35;
+}
+
+.dma-hospital--scene .dma-hospital-choices .dma-hospital-stripes {
+  right: 8px;
+  bottom: 9px;
+  width: 18px;
+  height: 6px;
+  background-size: 7px 100%;
+  background-image: repeating-linear-gradient(90deg, #b8a4f0 0 4px, transparent 4px 7px);
+}
+
+.dma-hospital.dma-hospital--scene .dma-hospital-dialogue {
+  inset: auto 7% 0;
+  width: auto;
+  height: var(--dlg-panel-height);
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.dma-hospital.dma-hospital--scene .dma-hospital-frame path { fill: #2d3458ed; }
+
+.dma-hospital.dma-hospital--scene .dma-hospital-dialogue .dma-badge {
+  inset: -13px auto auto 5%;
+  width: max-content;
+  min-width: 82px;
+  height: 26px;
+  padding: 0 12px;
+  transform: skewX(-18deg);
+  border-width: 1px;
+  background: #41466d;
+}
+
+.dma-hospital.dma-hospital--scene[data-speaker='right'] .dma-hospital-dialogue .dma-badge {
+  right: 5%;
+  left: auto;
+}
+
+.dma-hospital--scene .dma-dialogue-name {
+  transform: skewX(18deg);
+  font-size: 13px;
+}
+
+.dma-hospital--scene .dma-badge .dma-hospital-stripes { display: none; }
+
+.dma-hospital.dma-hospital--scene .dma-hospital-dialogue .dma-dialogue-text {
+  inset: 19px 11% 12px 4%;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.5;
+}
+
+.dma-hospital--scene .dma-hospital-next {
+  right: 8%;
+  bottom: 8px;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  clip-path: none;
+}
+
+.dma-hospital--scene .dma-hospital-next::after {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 0;
+  border: 6px solid transparent;
+  border-top-color: #dfd3ff;
+  border-bottom: 0;
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .dma-hospital--scene .dma-dialogue-portrait {
+    height: min(98dvh, calc(91dvh - var(--dlg-panel-height) * .35 - 42px));
+  }
+  .dma-hospital.dma-hospital--scene .dma-hospital-choices { gap: 5px; }
+  .dma-hospital.dma-hospital--scene .dma-hospital-choices .dma-button { min-height: 34px; }
+  .dma-hospital.dma-hospital--scene .dma-hospital-dialogue .dma-dialogue-text {
+    inset: 15px 16% 8px 5%;
+  }
+  .dma-hospital--scene .dma-hospital-next {
+    right: 12%;
+    bottom: 5px;
+  }
+}

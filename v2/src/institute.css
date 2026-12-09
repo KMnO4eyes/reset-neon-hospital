@@ -1,0 +1,909 @@
+/* ==========================================================================
+   institute.css — 研究所主界面（真分层版）
+   画布基准 1671 × 941。图层：背景 → 卡片 → 导航/顶栏 → 角色 → 底栏 → 档案卡。
+   前缀 inst-，不污染既有选择器。
+   ========================================================================== */
+
+.inst-root {
+  --inst-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --inst-sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --inst-mono: "Cascadia Code", Consolas, monospace;
+  --ink: #0a0918;
+  --violet: #8d7cf0;
+  --cyan: #6fd8bd;
+  --paper: #ece7ff;
+  --mute: rgba(206, 198, 238, .62);
+  --inst-rms: 0;
+  --inst-hero-x: 0px;
+  --inst-hero-y: 0px;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #04040a;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inst-stage {
+  position: absolute;
+  width: 1671px;
+  height: 941px;
+  transform-origin: 0 0;
+  background: #07060f;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ------------------------------------------------------------- 远景 */
+.inst-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--inst-bg-img);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(3px) saturate(.9) brightness(.68) hue-rotate(8deg);
+  transform: scale(1.03);
+  transition: transform .5s cubic-bezier(.22, .68, .28, 1);
+  will-change: transform;
+}
+
+.inst-bg-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(58% 62% at 46% 46%, rgba(126, 104, 235, .30), transparent 62%),
+    linear-gradient(180deg, rgba(9, 7, 22, .86) 0%, rgba(10, 8, 24, .42) 34%, rgba(8, 6, 20, .88) 100%);
+}
+
+.inst-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: .14;
+  background-image:
+    linear-gradient(rgba(167, 146, 255, .5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 146, 255, .5) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask: radial-gradient(58% 54% at 47% 44%, transparent 30%, #000 92%);
+}
+
+.inst-bg-rays {
+  position: absolute;
+  inset: -10%;
+  z-index: 1;
+  opacity: .5;
+  background:
+    conic-gradient(from 200deg at 46% 44%, transparent 0deg, rgba(140, 116, 255, .16) 14deg, transparent 30deg,
+      transparent 120deg, rgba(111, 216, 189, .10) 138deg, transparent 156deg, transparent 360deg);
+  filter: blur(18px);
+}
+
+.inst-bg-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 47%;
+  height: 2px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(167, 146, 255, .22) 22%, rgba(111, 216, 189, .16) 58%, transparent);
+}
+
+.inst-bg-ticks {
+  position: absolute;
+  left: 44px;
+  top: 170px;
+  bottom: 170px;
+  width: 10px;
+  z-index: 1;
+  opacity: .55;
+  background: repeating-linear-gradient(180deg, rgba(167, 146, 255, .3) 0 1px, transparent 1px 26px);
+  mask: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+/* ------------------------------------------------------------- 卡片 */
+.inst-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.inst-card {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 20px 38px rgba(4, 3, 14, .66));
+  /* 只过渡 transform：filter 与 transform 同时动画时，
+     部分显卡会先铺一层白底再合成，表现为 hover 瞬间"白块一闪" */
+  transition: transform .26s cubic-bezier(.22, .68, .28, 1);
+  transform-origin: right center;
+  /* 点按不留系统高亮块（移动端会闪一块灰白） */
+  -webkit-tap-highlight-color: transparent;
+  /* 提前提升合成层，避免首次 hover 时栅格化造成的闪白 */
+  will-change: transform;
+}
+
+.inst-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.inst-card--1 { left: 980px; top: 235px; width: 654px; }
+.inst-card--2 { left: 915px; top: 427px; width: 718px; }
+.inst-card--3 { left: 936px; top: 604px; width: 687px; }
+
+.inst-card:hover,
+.inst-card:focus-visible {
+  transform: translateY(-8px) scale(1.015);
+  outline: none;
+}
+
+.inst-card:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 扫光层：必须裁成卡片自身的斜切轮廓。
+   卡片是白底透明的平行四边形，若这层保持矩形，高光会从切口外露出来，
+   看起来就是"一块白色方块闪过"。用卡片图片的 alpha 做遮罩即完全贴合。 */
+.inst-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(104deg, transparent 32%, rgba(206, 214, 255, .19) 48%, transparent 64%);
+  background-size: 260% 100%;
+  background-position: 180% 0;
+  -webkit-mask-image: var(--inst-art, none);
+  mask-image: var(--inst-art, none);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  will-change: opacity, background-position;
+}
+
+.inst-card:hover::after,
+.inst-card:focus-visible::after {
+  opacity: 1;
+  animation: inst-sheen 900ms ease-out;
+}
+
+@keyframes inst-sheen {
+  from { background-position: 180% 0; }
+  to { background-position: -60% 0; }
+}
+
+.inst-card.is-locked img {
+  filter: saturate(.72) brightness(.84);
+}
+
+.inst-badge {
+  position: absolute;
+  right: 36px;
+  top: 8px;
+  width: 13px;
+  height: 13px;
+  background: rgba(111, 216, 189, .16);
+  border: 1px solid rgba(111, 216, 189, .9);
+  box-shadow: 0 0 12px rgba(111, 216, 189, .75), inset 0 0 6px rgba(111, 216, 189, .5);
+  animation: inst-badge 2.6s ease-in-out infinite;
+}
+
+@keyframes inst-badge {
+  0%, 100% { opacity: .55; box-shadow: 0 0 8px rgba(111, 216, 189, .45); }
+  50% { opacity: 1; box-shadow: 0 0 16px rgba(111, 216, 189, .9), inset 0 0 8px rgba(111, 216, 189, .7); }
+}
+
+/* 卡片原位「敬请期待」 */
+.inst-card__soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--inst-serif);
+  font-size: 26px;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  color: #eae4ff;
+  background: linear-gradient(100deg, rgba(14, 11, 32, .92), rgba(26, 20, 54, .86));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+  text-shadow: 0 0 22px rgba(150, 120, 255, .6);
+}
+
+.inst-card.is-soon .inst-card__soon {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------- 品牌 / 顶栏 */
+.inst-brand {
+  position: absolute;
+  left: 142px;
+  top: 26px;
+  z-index: 12;
+  display: grid;
+  gap: 4px;
+  transition: transform .5s cubic-bezier(.22, .68, .28, 1);
+}
+
+.inst-brand h1 {
+  margin: 0;
+  font-family: var(--inst-serif);
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  color: #f4f0ff;
+  text-shadow: 0 0 30px rgba(141, 124, 240, .55);
+}
+
+.inst-brand p {
+  margin: 0;
+  font-family: var(--inst-mono);
+  font-size: 9px;
+  letter-spacing: .42em;
+  color: rgba(196, 186, 238, .66);
+}
+
+.inst-brand small {
+  font-family: var(--inst-mono);
+  font-size: 9px;
+  letter-spacing: .34em;
+  color: rgba(150, 140, 200, .46);
+}
+
+.inst-topbar {
+  position: absolute;
+  right: 40px;
+  top: 24px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform .5s cubic-bezier(.22, .68, .28, 1);
+}
+
+.inst-tag {
+  margin-right: 14px;
+  padding: 7px 11px;
+  border: 1px solid rgba(141, 124, 240, .18);
+  border-radius: 3px;
+  background: rgba(20, 16, 44, .42);
+  font-family: var(--inst-mono);
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: rgba(196, 186, 238, .62);
+}
+
+.inst-iconbtn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.inst-iconbtn::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(196, 186, 238, .55);
+  border-radius: 2px;
+}
+
+.inst-iconbtn[data-inst-act="settings"]::before {
+  inset: 13px;
+  border-radius: 50%;
+  border-width: 2px;
+  box-shadow: inset 0 0 0 2px rgba(10, 8, 24, .9);
+}
+
+.inst-iconbtn[data-inst-act="power"]::before {
+  inset: 12px;
+  border-radius: 50%;
+  border-top-color: transparent;
+}
+
+.inst-iconbtn:hover {
+  background: rgba(141, 124, 240, .14);
+  transform: translateY(-1px);
+}
+
+.inst-iconbtn:hover::before {
+  border-color: rgba(226, 220, 255, .95);
+}
+
+/* ------------------------------------------------------------- 导航 */
+.inst-rail {
+  position: absolute;
+  left: 58px;
+  top: 206px;
+  z-index: 12;
+  width: 268px;
+  display: grid;
+  gap: 8px;
+}
+
+.inst-rail__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 54px;
+  padding: 0 18px 0 22px;
+  border: 1px solid rgba(141, 124, 240, .16);
+  border-radius: 4px 14px 4px 14px;
+  background: linear-gradient(100deg, rgba(24, 19, 50, .72), rgba(14, 11, 32, .34));
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+
+.inst-rail__no {
+  font-family: var(--inst-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: rgba(160, 148, 214, .55);
+}
+
+.inst-rail__lab {
+  font-family: var(--inst-serif);
+  font-size: 17px;
+  letter-spacing: .22em;
+  color: rgba(226, 220, 255, .82);
+}
+
+.inst-rail__bar {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: transparent;
+}
+
+.inst-rail__item.is-on {
+  border-color: rgba(167, 146, 255, .5);
+  background: linear-gradient(100deg, rgba(84, 66, 168, .55), rgba(26, 20, 54, .32));
+  box-shadow: 0 0 0 1px rgba(167, 146, 255, .08), 0 10px 30px -12px rgba(120, 96, 220, .9);
+}
+
+.inst-rail__item.is-on .inst-rail__bar {
+  background: linear-gradient(180deg, transparent, var(--violet), transparent);
+  box-shadow: 0 0 12px var(--violet);
+}
+
+.inst-rail__item.is-on .inst-rail__lab {
+  color: #fff;
+}
+
+.inst-rail__item:hover {
+  transform: translateX(4px);
+  border-color: rgba(167, 146, 255, .42);
+}
+
+/* ------------------------------------------------------------- 角色 */
+.inst-hero {
+  position: absolute;
+  left: 350px;
+  top: 115px;
+  z-index: 20;
+  transform: translate3d(var(--inst-hero-x), var(--inst-hero-y), 0);
+  transition: transform .45s cubic-bezier(.22, .68, .28, 1), filter .45s ease;
+  will-change: transform;
+}
+
+.inst-hero > img {
+  display: block;
+  height: 1166px;
+  width: auto;
+  filter: drop-shadow(0 34px 42px rgba(3, 2, 10, .82)) drop-shadow(0 0 30px rgba(126, 104, 235, .3));
+}
+
+.inst-hero__floor {
+  display: none;
+  position: absolute;
+  left: 46%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: 470px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(146, 120, 255, .42), rgba(120, 96, 220, .14) 46%, transparent 70%);
+  filter: blur(16px);
+}
+
+.inst-hero__rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(46% 40% at 55% 30%, rgba(160, 138, 255, .16), transparent 70%);
+  transition: background .45s ease;
+}
+
+.inst-hero__hit {
+  position: absolute;
+  left: 4%;
+  top: 2%;
+  width: 92%;
+  height: 86%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.inst-hero__hit:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(176, 152, 255, .5);
+  border-radius: 40% 40% 30% 30%;
+}
+
+/* 焦点遮罩 */
+.inst-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .45s ease;
+  background: radial-gradient(42% 54% at 41% 31%, rgba(141, 124, 240, .06) 0%, rgba(6, 5, 16, .10) 34%, rgba(6, 5, 16, .52) 66%, rgba(4, 3, 12, .84) 100%);
+}
+
+/* 角色被激活 */
+.inst-stage.is-char .inst-hero {
+  transform: translate3d(74px, 0, 0) scale(1.012);
+}
+
+/* 点击角色：立绘提亮 + 紫色轮廓光，而不是被遮罩压暗 */
+.inst-stage.is-char .inst-hero > img {
+  filter: brightness(1.10) saturate(1.06)
+    drop-shadow(0 34px 42px rgba(3, 2, 10, .82))
+    drop-shadow(0 0 34px rgba(146, 120, 255, .48));
+}
+
+.inst-stage.is-char .inst-hero__rim {
+  background: radial-gradient(46% 40% at 55% 28%, rgba(190, 170, 255, .32), transparent 72%);
+}
+
+.inst-stage.is-char .inst-card {
+  filter: drop-shadow(0 18px 34px rgba(4, 3, 14, .62)) brightness(.72) saturate(.62);
+}
+
+.inst-stage.is-char .inst-rail__item {
+  opacity: .3;
+}
+
+.inst-stage.is-char .inst-spot {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------- 角色档案卡 */
+.inst-sheet {
+  position: absolute;
+  left: 96px;
+  bottom: 150px;
+  width: 404px;
+  z-index: 70;
+  border: 1px solid rgba(167, 146, 255, .34);
+  background: linear-gradient(160deg, rgba(30, 23, 62, .96), rgba(9, 7, 22, .97) 70%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+  box-shadow: 0 44px 96px rgba(3, 2, 10, .74);
+  opacity: 0;
+  transform: translateX(-30px);
+  pointer-events: none;
+  transition: opacity .4s ease, transform .4s cubic-bezier(.22, .68, .28, 1);
+}
+
+.inst-stage.is-char .inst-sheet {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.inst-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 30px 18px;
+}
+
+.inst-sheet__avatar {
+  width: 74px;
+  height: 74px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 146, 255, .45);
+  background-image: var(--inst-hero-img);
+  background-repeat: no-repeat;
+  background-size: 178px auto;
+  background-position: 50% -8px;
+  box-shadow: 0 0 0 4px rgba(141, 124, 240, .10), 0 10px 24px rgba(3, 2, 10, .6);
+}
+
+.inst-sheet__kick {
+  font-family: var(--inst-mono);
+  font-size: 10px;
+  letter-spacing: .32em;
+  color: rgba(167, 146, 255, .85);
+}
+
+.inst-sheet h2 {
+  margin: 6px 0 4px;
+  font-family: var(--inst-serif);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  color: #f2eeff;
+}
+
+.inst-sheet__role {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .22em;
+  color: rgba(206, 198, 238, .66);
+}
+
+.inst-sheet__body {
+  padding: 0 30px 24px;
+}
+
+.inst-sheet__body dl {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px 14px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.inst-sheet__body dt {
+  font-family: var(--inst-mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: rgba(150, 140, 200, .6);
+  padding-top: 3px;
+}
+
+.inst-sheet__body dd {
+  margin: 0;
+  color: rgba(230, 224, 255, .86);
+}
+
+.inst-sheet__close {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--inst-mono);
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: rgba(206, 198, 238, .6);
+}
+
+.inst-sheet__close:hover {
+  color: #fff;
+}
+
+/* ------------------------------------------------------------- 底栏 */
+.inst-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 119px;
+  z-index: 40;
+  background: linear-gradient(180deg, rgba(10, 8, 24, 0), rgba(8, 7, 20, .72) 34%, rgba(6, 5, 16, .94));
+}
+
+.inst-dock::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 146, 255, .5), rgba(111, 216, 189, .32), transparent);
+}
+
+.inst-music {
+  position: absolute;
+  left: 58px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.inst-ring {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.inst-ring img {
+  width: 52px;
+  height: 52px;
+  opacity: .9;
+}
+
+.inst-ring__halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(150, 122, 255, .42), transparent 66%);
+  opacity: calc(.55 + .45 * var(--inst-rms));
+  transform: scale(calc(.96 + .1 * var(--inst-rms)));
+  transition: transform 90ms linear;
+}
+
+.inst-ring__arc {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, rgba(198, 164, 255, .95) 0deg, rgba(140, 200, 255, .5) 56deg, transparent 124deg);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%);
+  mask: radial-gradient(circle, transparent 62%, #000 64%);
+  opacity: calc(.24 + .55 * var(--inst-rms));
+  animation: inst-spin 14s linear infinite;
+}
+
+@keyframes inst-spin {
+  to { transform: rotate(360deg); }
+}
+
+.inst-track {
+  display: grid;
+  gap: 4px;
+}
+
+.inst-track__now {
+  font-family: var(--inst-mono);
+  font-size: 9px;
+  letter-spacing: .32em;
+  color: rgba(160, 150, 210, .55);
+}
+
+.inst-track__name {
+  font-family: var(--inst-serif);
+  font-size: 19px;
+  letter-spacing: .18em;
+  color: rgba(236, 231, 255, .9);
+}
+
+.inst-ctrl {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.inst-ctrl button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  color: rgba(210, 202, 246, .7);
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.inst-ctrl button:hover {
+  color: #fff;
+  background: rgba(141, 124, 240, .16);
+}
+
+.inst-code {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+
+.inst-code b {
+  font-family: var(--inst-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .42em;
+  color: rgba(196, 186, 238, .66);
+}
+
+.inst-code span {
+  font-family: var(--inst-mono);
+  font-size: 9px;
+  letter-spacing: .3em;
+  color: rgba(150, 140, 200, .4);
+}
+
+.inst-corner {
+  position: absolute;
+  right: 40px;
+  bottom: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.inst-corner__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 4px);
+  gap: 3px;
+  opacity: .55;
+}
+
+.inst-corner__grid i {
+  width: 4px;
+  height: 4px;
+  background: rgba(167, 146, 255, .6);
+}
+
+.inst-corner__dot {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(167, 146, 255, .5);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.inst-corner__dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 10px var(--violet);
+}
+
+/* ------------------------------------------------------------- 前景 */
+.inst-fg {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 52%, rgba(4, 3, 12, .72) 100%),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .014) 0 1px, transparent 1px 3px);
+}
+
+.inst-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: .6;
+}
+
+.inst-dust i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(206, 198, 255, .9);
+  box-shadow: 0 0 8px rgba(160, 140, 255, .8);
+  animation: inst-float 9s ease-in-out infinite;
+}
+
+.inst-dust i:nth-child(1) { left: 22%; top: 64%; }
+.inst-dust i:nth-child(2) { left: 38%; top: 38%; animation-delay: -2s; }
+.inst-dust i:nth-child(3) { left: 54%; top: 70%; animation-delay: -4s; }
+.inst-dust i:nth-child(4) { left: 70%; top: 28%; animation-delay: -1s; }
+.inst-dust i:nth-child(5) { left: 84%; top: 58%; animation-delay: -6s; }
+.inst-dust i:nth-child(6) { left: 14%; top: 32%; animation-delay: -3s; }
+
+@keyframes inst-float {
+  0%, 100% { transform: translateY(0); opacity: .25; }
+  50% { transform: translateY(-18px); opacity: .9; }
+}
+
+/* ------------------------------------------------------------- 提示 */
+.inst-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 140px;
+  z-index: 75;
+  transform: translate(-50%, 8px);
+  padding: 10px 22px;
+  border: 1px solid rgba(167, 146, 255, .3);
+  background: rgba(14, 11, 32, .92);
+  font-family: var(--inst-mono);
+  font-size: 11px;
+  letter-spacing: .26em;
+  color: rgba(226, 220, 255, .9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.inst-toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------------------------------------- 待机 */
+.inst-standby {
+  position: absolute;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+  cursor: pointer;
+}
+
+.inst-standby.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.inst-standby span {
+  font-family: var(--inst-mono);
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: rgba(120, 132, 168, .5);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.inst-standby.show-hint span {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------- 无障碍 */
+.inst-card:focus-visible,
+.inst-rail__item:focus-visible,
+.inst-iconbtn:focus-visible,
+.inst-ctrl button:focus-visible {
+  outline: 1px solid rgba(176, 152, 255, .8);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inst-bg,
+  .inst-hero,
+  .inst-brand,
+  .inst-topbar,
+  .inst-card,
+  .inst-sheet,
+  .inst-spot,
+  .inst-ring__arc,
+  .inst-ring__halo {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .inst-dust i,
+  .inst-badge,
+  .inst-card:hover::after {
+    animation: none !important;
+  }
+
+  .inst-dust {
+    display: none;
+  }
+}
