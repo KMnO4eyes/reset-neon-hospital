@@ -4,7 +4,7 @@
 
 ## 在线试玩
 
-部署在 GitHub Pages：<待 Pages 发布后填写访问地址>
+部署在 GitHub Pages：https://kmno4eyes.github.io/reset-neon-hospital/
 
 也可以直接打开 `v2/dist/index.html` 离线试玩；`v2/dist/video` 为配套剧情视频，需与网页一起保留。
 
